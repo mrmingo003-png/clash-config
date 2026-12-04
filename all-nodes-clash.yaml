@@ -1,6 +1,6 @@
 # 全部节点 · Clash Verge / mihomo 配置
 # 导入：Clash Verge → 配置 → 新建 → 本地文件 → 选择本文件 → 设为活动配置
-# 含 VLESS+WS 法国巴黎2（实测出口法国巴黎 alwaysdata，约 14.5 Mbps；WS 与 XHTTP 均通，现两个协议都放订阅）、VLESS+XHTTP 法国巴黎（与上条同站 XHTTP 协议，客户端须用 stream-one）、VLESS+WS 印度印多尔（实测出口印度印多尔 Reliance Jio，约 5.7 Mbps；免费期至 2026-12-20；XHTTP 在该平台不通，只有 WS）、VLESS+WS 法国劳特堡（实测出口法国劳特堡 Contabo，2026-11-23 测速约 0.1 Mbps 很慢，疑为 Cloady 欧盟网络故障，待复测；只有 WS）、VLESS+WS 瑞典斯德哥尔摩（VLESS+WS 明文 http、无 TLS，端口 25723；2026-11-24 新加，待用户真机实测）、VLESS+WS 美国达拉斯（实测出口美国沃斯堡 Redoubt AS400304，约 17 Mbps；Synteq Apps 免费档 0.25 vCPU/512MB/250GB，需绑卡在档，免费档不扣费；仅达拉斯落点；2026-11-29 新加，已验通）与 VLESS+WS 荷兰阿姆斯特丹（实测出口荷兰阿姆斯特丹 DigitalOcean 206.189.3.39，与 404jsh 的 Host67-NL-01 同出口，约 14.9 Mbps；67hosting 免费档 256MB、闲置 15 分钟睡眠、来访唤醒；2026-12-04 新加，已验通）
+# 含 VLESS+WS 法国巴黎2（实测出口法国巴黎 alwaysdata，约 14.5 Mbps；WS 与 XHTTP 均通，现两个协议都放订阅）、VLESS+XHTTP 法国巴黎（与上条同站 XHTTP 协议，客户端须用 stream-one）、VLESS+WS 印度印多尔（实测出口印度印多尔 Reliance Jio，约 5.7 Mbps；免费期至 2026-12-20；XHTTP 在该平台不通，只有 WS）、VLESS+WS 法国劳特堡（实测出口法国劳特堡 Contabo，2026-11-23 测速约 0.1 Mbps 很慢，疑为 Cloady 欧盟网络故障，待复测；只有 WS）、VLESS+WS 瑞典斯德哥尔摩（VLESS+WS 明文 http、无 TLS，端口 25723；2026-11-24 新加，待用户真机实测）、VLESS+WS 美国达拉斯（实测出口美国沃斯堡 Redoubt AS400304，约 17 Mbps；Synteq Apps 免费档 0.25 vCPU/512MB/250GB，需绑卡在档，免费档不扣费；仅达拉斯落点；2026-11-29 新加，已验通）与 VLESS+WS 荷兰阿姆斯特丹（实测出口荷兰阿姆斯特丹 DigitalOcean 206.189.3.39，与 404jsh 的 Host67-NL-01 同出口，约 14.9 Mbps；67hosting 免费档 256MB、闲置 15 分钟睡眠、来访唤醒；2026-12-04 新加，已验通）、VLESS+WS 俄罗斯莫斯科（实测出口俄罗斯莫斯科 NetCrafters 82.148.241.230，与 404jsh 的 Host67-RU-01 同出口，约 14.0 Mbps；67hosting 免费档 256MB、闲置 15 分钟睡眠、来访唤醒；2026-12-04 新加，已验通）
 # 2026-11-30 已剔除 VLESS+WS 法国巴黎（Eurobase）：Eurobase 2026-11-29 12:42 UTC 邮件通知 xray-eurobase 因违反 Acceptable Use（代理/VPN/隧道）被暂停，实测地址回 403 project_suspended，节点已死，不申诉
 # PROXY 组为 select：手动选节点（2026-11-20 用户要求，不再自动测速）；默认选中第一个 VLESS+WS 法国巴黎2
 mixed-port: 7890
@@ -107,6 +107,19 @@ proxies:
       path: /ws-7ed90b16
       headers:
         Host: host67-notes.host67.com
+  - name: VLESS+WS 俄罗斯莫斯科
+    type: vless
+    server: host67-notes-ru.host67.com
+    port: 443
+    uuid: 8164bed3-614a-461f-8dc2-1f48a00b6c2f
+    udp: true
+    tls: true
+    servername: host67-notes-ru.host67.com
+    network: ws
+    ws-opts:
+      path: /ws-35557139
+      headers:
+        Host: host67-notes-ru.host67.com
 proxy-groups:
   - name: PROXY
     type: select
@@ -118,6 +131,7 @@ proxy-groups:
       - VLESS+WS 瑞典斯德哥尔摩
       - VLESS+WS 美国达拉斯
       - VLESS+WS 荷兰阿姆斯特丹
+      - VLESS+WS 俄罗斯莫斯科
 
 rules:
   - MATCH,PROXY
